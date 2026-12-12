@@ -16,9 +16,9 @@
     ],
     "require": {
         "php": "^8.1",
-        "illuminate/routing": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/validation": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/support": "^9.0|^10.0|^11.0|^12.0"
+        "illuminate/routing": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/validation": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0"
     },
     "extra": {
         "laravel": {
@@ -26,5 +26,17 @@
                 "Faustoff\\LaravelPm2Admin\\Pm2AdminServiceProvider"
             ]
         }
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.5.8"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Faustoff\\LaravelPm2Admin\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit"
     }
 }

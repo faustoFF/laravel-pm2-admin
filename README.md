@@ -65,3 +65,20 @@ module.exports = {
 By default, your application will assume that the API server is accessible by the address `pm2:8000`. This setup corresponds to a situation where your application, API server, and the pm2 daemon are running inside a Docker environment. In this configuration, the pm2 daemon is running inside a Docker container named `pm2`.
 
 You can override API server address which is used by your application to access API server by using `PM2_ADMIN_API_SERVER_ADDRESS` environment variable.
+
+## Compatibility and tests
+
+Supports Laravel 9–13. PHP 8.1 remains the package minimum; each Laravel release has its own PHP requirements.
+The compatibility suite runs on PHP 8.3 with Laravel 12.77.0 and 13.46.0 using Orchestra Testbench and PHPUnit 12.5.8.
+
+Run each supported CI target in a PHP 8.3 development environment:
+
+```bash
+composer update --with laravel/framework:12.77.0 --with phpunit/phpunit:12.5.8 --prefer-dist
+composer test
+composer update --with laravel/framework:13.46.0 --with phpunit/phpunit:12.5.8 --prefer-dist
+composer test
+```
+
+Tests cover dashboard rendering, authorization, command validation and the HTTP proxy. All API responses are faked,
+and unexpected outgoing HTTP requests are blocked. No PM2 daemon or external API server is needed.
